@@ -60,6 +60,8 @@ export function analyze(text: string, aiPoints: AiPoint[] | null): Review {
   // 1. Check every AI point against the request.
   for (const p of aiPoints ?? []) {
     const quote = cleanQuote(p.quote);
+    // Contact details are not requirements: skip points built on hidden emails, phones or links.
+    if (/\[(EMAIL|PHONE|LINK)_\d+\]/.test(quote)) continue;
     const found = findQuote(text, quote);
     let label: ReviewPoint["label"] = p.label;
     let reason = p.label === "unclear" ? p.why_unclear || "Wording is not specific" : undefined;

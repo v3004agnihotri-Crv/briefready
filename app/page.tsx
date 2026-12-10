@@ -181,7 +181,7 @@ export default function Home() {
               </button>
             )}
             <button className="primary" onClick={review} disabled={loading} type="button">
-              {loading ? "Reviewing…" : "Review request"}
+              {loading ? "Reviewing… (about 10 s)" : "Review request"}
             </button>
           </div>
         </div>
@@ -210,6 +210,9 @@ export default function Home() {
               {LABEL_ICON.missing} {counts.missing} Missing
             </span>
             {provider && <span className="via">AI draft by {provider}, checked by BriefReady</span>}
+            <button className="ghost small" onClick={() => copy(briefText, "Brief, checklist and questions")}>
+              Copy all
+            </button>
           </div>
 
           <div className="grid">

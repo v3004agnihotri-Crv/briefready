@@ -18,6 +18,7 @@ For each one:
 - "question": for unclear points only, one short, polite question to ask the client.
 
 Rules:
+- Contact details (names, phone numbers, emails, links shown as [PHONE_1], [EMAIL_1], [LINK_1]) are not requirements. Do not list them.
 - Never invent a detail. If something is not written, leave it out. Do not list missing things.
 - Never treat a guess or a typical default as confirmed.
 - Return only JSON that matches the schema.`;
@@ -86,9 +87,9 @@ async function withTimeout<T>(ms: number, fn: (signal: AbortSignal) => Promise<T
 }
 
 async function callGemini(request: string, key: string): Promise<AiPoint[]> {
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
+  const model = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  return withTimeout(25000, async (signal) => {
+  return withTimeout(40000, async (signal) => {
     const res = await fetch(url, {
       method: "POST",
       signal,
@@ -112,7 +113,7 @@ async function callGemini(request: string, key: string): Promise<AiPoint[]> {
 
 async function callGroq(request: string, key: string): Promise<AiPoint[]> {
   const model = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
-  return withTimeout(25000, async (signal) => {
+  return withTimeout(40000, async (signal) => {
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       signal,

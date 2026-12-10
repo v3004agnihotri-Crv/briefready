@@ -478,3 +478,16 @@ footer {
   border-radius: 999px;
   font-size: 14px;
 }
+
+button.small {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.summary button.small {
+  margin-left: auto;
+}
+
+.via + button.small {
+  margin-left: 8px;
+}

@@ -14,7 +14,7 @@ Built for **CodeElitePune 2026 (HackWithPune), Round 2: The Build**, by Varun Sh
 3. Vague words like "modern", "ASAP" or "a few" are flagged, and decisions the request does not settle (deadline, budget, pages, features, content owner, revisions, hosting, devices, definition of done, design reference) are listed as Missing.
 4. The **Brief** and **Checklist** are built only from Confirmed points; everything else reads "To be confirmed".
 5. The **Questions** tab gives a short, prioritised list of questions for the client.
-6. Every label, field, checklist item and question can be edited, then copied with one click.
+6. Every label, field, checklist item and question can be edited, then copied with one click (or **Copy all** for the whole brief).
 
 ## How it stays honest: quote-locked review
 
@@ -48,7 +48,7 @@ questions, copy
 
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, plain CSS (light and dark mode, keyboard accessible, labels use text and icons, not colour alone)
 - **Backend:** one serverless API route, `app/api/review/route.ts`
-- **AI:** Google Gemini API (`gemini-flash-latest`, JSON schema output); Groq (`llama-3.3-70b-versatile`) as optional backup
+- **AI:** Google Gemini API (`gemini-flash-lite-latest` for speed, JSON schema output); Groq (`llama-3.3-70b-versatile`) as optional backup
 - **Tests:** Vitest, `tests/trust.test.ts`
 - **Hosting:** Vercel
 - **No database, no login, no integrations.** Nothing is stored.

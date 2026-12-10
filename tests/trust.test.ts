@@ -58,6 +58,12 @@ describe("trust layer", () => {
     expect(byLabel(r, "unclear").some((p) => p.quote.toLowerCase() === "asap")).toBe(true);
   });
 
+  it("ignores points built on hidden contact details", () => {
+    const ai: AiPoint[] = [{ category: "other", point: "Call the client", quote: "Call me on [PHONE_1]", label: "confirmed" }];
+    const r = analyze("Need a site. Call me on [PHONE_1].", ai);
+    expect(r.points.some((p) => p.text === "Call the client")).toBe(false);
+  });
+
   it("does not treat 'About page' as a vague word", () => {
     const r = analyze("Pages: Home, About, Contact.", []);
     expect(r.points.some((p) => p.quote.toLowerCase() === "about")).toBe(false);

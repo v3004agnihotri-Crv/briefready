@@ -4,7 +4,7 @@ import { analyze } from "@/lib/analyze";
 import { MAX_CHARS } from "@/lib/limits";
 
 export const runtime = "nodejs";
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 // Simple per-IP rate limit (best effort on serverless): 10 reviews per minute.
 const hits = new Map<string, number[]>();
