@@ -4,7 +4,7 @@ Paste a client's project request and get an editable draft brief. Every point is
 
 Built for **CodeElitePune 2026 (HackWithPune), Round 2: The Build**, by Varun Sharma (solo).
 
-- **Live link:** _add your Vercel link here_
+- **Live link:** https://briefready-kohl.vercel.app
 - **Problem statement:** BriefReady: Project Brief Review
 
 ## What it does
